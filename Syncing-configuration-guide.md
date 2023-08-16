@@ -10,7 +10,7 @@ You can use your minion as a standby fail-over (_no read nor write commands_) or
 </p>
 
 <p align="center">
-<a href="#"><img width="800px" src="https://gh.kaos.st/rds-sync-sentinel-arch.png"/></a><br/>
+<a href="#"><img width="1000px" src="https://gh.kaos.st/rds-sync-sentinel-arch.png"/></a><br/>
 <i>RDS cluster architecture with Sentinels</i>
 </p>
 
