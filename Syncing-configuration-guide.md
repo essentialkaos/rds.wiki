@@ -9,6 +9,11 @@ You can use your minion as a standby fail-over (_no read nor write commands_) or
 <i>Basic RDS cluster architecture</i>
 </p>
 
+<p align="center">
+<a href="#"><img width="800px" src="https://gh.kaos.st/rds-sync-sentinel-arch.png"/></a><br/>
+<i>RDS cluster architecture with Sentinels</i>
+</p>
+
 ### Basic cluster configuration
 
 **1. Generate authentication token**
