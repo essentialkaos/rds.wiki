@@ -20,7 +20,6 @@
 * `{{.Redis.Major}}` — Redis major version (_Int_)
 * `{{.Redis.Minor}}` — Redis minor version (_Int_)
 * `{{.Redis.Patch}}` — Redis patch (_Int_)
-* `{{.RDS.Role}}` — Redis-Split node role (_String_)
 * `{{.RDS.IsMaster}}` — Redis-Split node master flag (_Boolean_)
 * `{{.RDS.IsMinion}}` — Redis-Split node minion flag (_Boolean_)
 * `{{.RDS.IsSentinel}}` — Redis-Split node sentinel flag (_Boolean_)
