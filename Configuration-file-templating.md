@@ -36,4 +36,18 @@
 * `{{.HasTag "TAG"}}` **ʙᴏᴏʟ** — Tag check
 * `{{.Storage "key"}}` **sᴛʀɪɴɢ** — Value from instance custom data storage
 
+### Examples
+
+```tmpl
+{{if .IsSaveDisabled}}
+save ""
+{{else}}
+{{.HasTag "test"}}
+save 3600 1
+{{else}}
+save 900 1 300 10 60 10000
+{{end}}
+{{end}}
+```
+
 More info about templating syntax can be found [here](https://pkg.go.dev/text/template#section-documentation).
