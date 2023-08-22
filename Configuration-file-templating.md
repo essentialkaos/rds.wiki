@@ -20,9 +20,12 @@
 * `{{.Redis.Major}}` — Redis major version (_Int_)
 * `{{.Redis.Minor}}` — Redis minor version (_Int_)
 * `{{.Redis.Patch}}` — Redis patch (_Int_)
-* `{{.RDS.IsMaster}}` — Redis-Split node master flag (_Boolean_)
-* `{{.RDS.IsMinion}}` — Redis-Split node minion flag (_Boolean_)
-* `{{.RDS.IsSentinel}}` — Redis-Split node sentinel flag (_Boolean_)
+* `{{.RDS.HasReplication}}` — RDS replication flag (_Boolean_)
+* `{{.RDS.IsMaster}}` — RDS node master flag (_Boolean_)
+* `{{.RDS.IsMinion}}` — RDS  node minion flag (_Boolean_)
+* `{{.RDS.IsSentinel}}` — RDS node sentinel flag (_Boolean_)
+* `{{.RDS.IsFailoverStandby}}` — RDS failover method 'standby' flag (_Boolean_)
+* `{{.RDS.IsFailoverSentinel}}` — RDS failover method 'sentinel' flag (_Boolean_)
 
 ### Functions
 
@@ -30,5 +33,6 @@
 * `{{.RedisVersionGreater "A.B.C"}}` — Redis version is greater than given version (_Boolean_)
 * `{{.RedisVersionEquals "A.B.C"}}` — Redis version is equal to given version (_Boolean_)
 * `{{.HasTag "TAG"}}` — Tag check (_Boolean_)
+* `{{.Storage "key"}}` — Value from instance custom data storage (_String_)
 
 More info about templating syntax can be found [here](https://pkg.go.dev/text/template#section-documentation).
