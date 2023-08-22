@@ -1,39 +1,39 @@
 ### Variables
 
-* `{{.ID}}` — Instance ID (_Int_)
-* `{{.Port}}` — Instance port (_Int_)
-* `{{.MetaFile}}` — Path to meta file (_String_)
-* `{{.ConfigFile}}` — Path to configuration file (_String_)
-* `{{.PidFile}}` — Path to PID file (_String_)
-* `{{.LogDir}}` — Path to directory with logs (_String_)
-* `{{.LogFile}}` — Path to log file (_String_)
-* `{{.DataDir}}` — Path to directory with data (_String_)
-* `{{.IsSaveDisabled}}` — Disabled saves flag (_Boolean_)
-* `{{.IsReplica}}` — Replica instance flag (_Boolean_)
-* `{{.IsSecure}}` — Secure instance flag (_Boolean_)
-* `{{.MasterHost}}` — Redis master host (_String_)
-* `{{.MasterPort}}` — Redis master port (_Int_)
-* `{{.AdminPasswordHash}}` — Password hash for `admin` user (used for RDS) (_String_)
-* `{{.SyncPasswordHash}}` — Password hash for `sync` user (used for syncing with replica) (_String_)
-* `{{.SentinelPasswordHash}}` — Password hash for `sentinel` user (used for syncing by Sentinel) (_String_)
-* `{{.ServicePasswordHash}}` — Password hash for `default` user for secure instances (_String_)
-* `{{.Redis.String}}` — Redis version (_String_)
-* `{{.Redis.Major}}` — Redis major version (_Int_)
-* `{{.Redis.Minor}}` — Redis minor version (_Int_)
-* `{{.Redis.Patch}}` — Redis patch (_Int_)
-* `{{.RDS.HasReplication}}` — RDS replication flag (_Boolean_)
-* `{{.RDS.IsMaster}}` — RDS node master flag (_Boolean_)
-* `{{.RDS.IsMinion}}` — RDS  node minion flag (_Boolean_)
-* `{{.RDS.IsSentinel}}` — RDS node sentinel flag (_Boolean_)
-* `{{.RDS.IsFailoverStandby}}` — RDS failover method 'standby' flag (_Boolean_)
-* `{{.RDS.IsFailoverSentinel}}` — RDS failover method 'sentinel' flag (_Boolean_)
+* `{{.ID}}` **ɪɴᴛ** — Instance ID
+* `{{.Port}}` **ɪɴᴛ** — Instance port
+* `{{.MetaFile}}` **sᴛʀɪɴɢ** — Path to meta file
+* `{{.ConfigFile}}` **sᴛʀɪɴɢ** — Path to configuration file
+* `{{.PidFile}}` **sᴛʀɪɴɢ** — Path to PID file
+* `{{.LogDir}}` **sᴛʀɪɴɢ** — Path to directory with logs
+* `{{.LogFile}}` **sᴛʀɪɴɢ** — Path to log file
+* `{{.DataDir}}` **sᴛʀɪɴɢ** — Path to directory with data
+* `{{.IsSaveDisabled}}` **ʙᴏᴏʟ** — Disabled saves flag
+* `{{.IsReplica}}` **ʙᴏᴏʟ** — Replica instance flag
+* `{{.IsSecure}}` **ʙᴏᴏʟ** — Secure instance flag
+* `{{.MasterHost}}` **sᴛʀɪɴɢ** — Redis master host
+* `{{.MasterPort}}` **ɪɴᴛ** — Redis master port
+* `{{.AdminPasswordHash}}` **sᴛʀɪɴɢ** — Password hash for `admin` user (_used for RDS_)
+* `{{.SyncPasswordHash}}` **sᴛʀɪɴɢ** — Password hash for `sync` user (_used for syncing with replica_)
+* `{{.SentinelPasswordHash}}` **sᴛʀɪɴɢ** — Password hash for `sentinel` user (_used for syncing by Sentinel_)
+* `{{.ServicePasswordHash}}` **sᴛʀɪɴɢ** — Password hash for `default` user for secure instances
+* `{{.Redis.String}}` **sᴛʀɪɴɢ** — Redis version
+* `{{.Redis.Major}}` **ɪɴᴛ** — Redis major version
+* `{{.Redis.Minor}}` **ɪɴᴛ** — Redis minor version
+* `{{.Redis.Patch}}` **ɪɴᴛ** — Redis patch
+* `{{.RDS.HasReplication}}` **ʙᴏᴏʟ** — RDS replication flag
+* `{{.RDS.IsMaster}}` **ʙᴏᴏʟ** — RDS node master flag
+* `{{.RDS.IsMinion}}` **ʙᴏᴏʟ** — RDS  node minion flag
+* `{{.RDS.IsSentinel}}` **ʙᴏᴏʟ** — RDS node sentinel flag
+* `{{.RDS.IsFailoverStandby}}` **ʙᴏᴏʟ** — RDS failover method 'standby' flag
+* `{{.RDS.IsFailoverSentinel}}` **ʙᴏᴏʟ** — RDS failover method 'sentinel' flag
 
 ### Functions
 
-* `{{.RedisVersionLess "A.B.C"}}` — Redis version is less than given version (_Boolean_)
-* `{{.RedisVersionGreater "A.B.C"}}` — Redis version is greater than given version (_Boolean_)
-* `{{.RedisVersionEquals "A.B.C"}}` — Redis version is equal to given version (_Boolean_)
-* `{{.HasTag "TAG"}}` — Tag check (_Boolean_)
-* `{{.Storage "key"}}` — Value from instance custom data storage (_String_)
+* `{{.RedisVersionLess "A.B.C"}}` **ʙᴏᴏʟ** — Redis version is less than given version
+* `{{.RedisVersionGreater "A.B.C"}}` **ʙᴏᴏʟ** — Redis version is greater than given version
+* `{{.RedisVersionEquals "A.B.C"}}` **ʙᴏᴏʟ** — Redis version is equal to given version
+* `{{.HasTag "TAG"}}` **ʙᴏᴏʟ** — Tag check
+* `{{.Storage "key"}}` **sᴛʀɪɴɢ** — Value from instance custom data storage
 
 More info about templating syntax can be found [here](https://pkg.go.dev/text/template#section-documentation).
