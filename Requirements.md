@@ -26,7 +26,7 @@ RDS supports the next versions of Redis and Sentinel:
 
 * `6.0.x`
 * `6.2.x`
-* `7.0.x` **ʀᴇᴄᴏᴍᴍᴇɴᴅᴇᴅ**
+* `7.0.x` ← **ʀᴇᴄᴏᴍᴍᴇɴᴅᴇᴅ**
 * `7.2.x`
 
 RDS packages do not have Redis as a dependency, so you can install it from any source (_package, sources, prebuilt binaries…_).
@@ -36,7 +36,7 @@ RDS packages do not have Redis as a dependency, so you can install it from any s
 * `redis`
 * `redis60`
 * `redis62`
-* `redis70` **ʀᴇᴄᴏᴍᴍᴇɴᴅᴇᴅ**
+* `redis70` ← **ʀᴇᴄᴏᴍᴍᴇɴᴅᴇᴅ**
 * `redis72`
 
 ### Containers
