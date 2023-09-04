@@ -14,7 +14,7 @@ RDS uses a very small amount of CPU while working and test installation can work
 
 #### Disk
 
-Main directory (`/opt/rds` by default) file system must be at least twice bigger the sum of your physical and swap memory. For example, if you have 64 GB of physical memory and 32 GB of swap memory you must have more than 128 GB of space (`(64 + 32) * 2`). We recommend adding some extra space if you want to create backups or store logs for a long time. In this example, 160 GB is a good choice.
+Main directory (`/opt/rds` _by default_) file system must be at least twice bigger the sum of your physical and swap memory. For example, if you have 64 GB of physical memory and 32 GB of swap memory you must have more than 128 GB of space (`(64 + 32) * 2`). We recommend adding some extra space if you want to create backups or store logs for a long time. In this example, 160 GB is a good choice.
 
 #### Network
 
