@@ -3,7 +3,6 @@
 **_▲ All commands must be executed with superuser (root) privileges._**
 
 <a href="#"><img src="https://gh.kaos.st/separator.svg"/></a>
-
 ### 1. Tuning the kernel memory
 Under high performance conditions, we noticed the occasional blip in performance 
 due to memory allocation. It turns out this was a known issue with transparent hugepages.
