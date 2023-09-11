@@ -16,8 +16,8 @@ You can see a list of all available commands and arguments by running `sudo rds 
 
 RDS supports replication. By default, RDS clusters have 1 master and 1 minion (there can be as many minions as you like). The utility asks you about type of instance to put on the minion.
 
-**S** (_standby_) - an instance with the same settings as the master instance, but it doesn't synchronise with the master instance;
-**R** (_replica_) - a full replica of the instance on the master node, with data synchronised with the master instance.
+- **S** (_standby_) - an instance with the same settings as the master instance, but it doesn't synchronise with the master instance;
+- **R** (_replica_) - a full replica of the instance on the master node, with data synchronised with the master instance.
 
 <a href="#"><img src="https://gh.kaos.st/separator.svg"/></a>
 
