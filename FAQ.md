@@ -74,3 +74,12 @@ The `list` command supports the ability to filter output. Here are some examples
 - `sudo rds list j.doe saving` - shows instances of user `j.doe` that are currently saving data to disk.
 
 Further examples and a list of all available filters can be viewed by running the command `sudo rds help list`.
+
+#### User `bob` has dozens of instances, how do I transfer them to user `john`?
+
+Firstly, you need a superuser password. Next, you can combine two features - the `batch-edit` command and the raw output of the `list` command.
+
+```bash
+sudo rds batch-edit $(sudo rds list bob)
+```
+In this example, the `list` command returns the IDs of bob's instances to the `batch-edit` input. Using `batch-edit` you can change owner to `john`.
