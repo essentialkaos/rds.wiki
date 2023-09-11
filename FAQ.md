@@ -56,3 +56,21 @@ Yes, there are some.
 #### I have an instance with hundreds of gigabytes of data that I don't need, should I stop it before deleting it?
 
 No. Delete it immediately. Stopping the instance will start a saving process that you don't need. Deletion of a running instance will immediately send a `KILL` signal to it. As a result, this instance will be deleted in a few seconds.
+
+<a href="#"><img src="https://gh.kaos.st/separator.svg"/></a>
+
+#### I want to deploy a new version of the service that may corrupt my data. Is there a way to back up my data?
+
+Yep. You can use the `sudo rds backup-create <id>' command to create a snapshot (_up to 10_) of the current instance data. If something goes wrong, you can restore your data with `sudo rds backup-restore <id>'.
+
+<a href="#"><img src="https://gh.kaos.st/separator.svg"/></a>
+
+#### How can I view a list of just my instances?
+
+The `list` command supports the ability to filter output. Here are some examples.
+
+- `sudo rds list my` - shows your instances;
+- `sudo rds list my active` - shows your active instances;
+- `sudo rds list j.doe saving` - shows instances of user `j.doe` that are currently saving data to disk.
+
+Further examples and a list of all available filters can be viewed by running the command `sudo rds help list`.
