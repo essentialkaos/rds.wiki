@@ -12,6 +12,12 @@ You can see a list of all available commands and arguments by running `sudo rds 
 
 <a href="#"><img src="https://gh.kaos.st/separator.svg"/></a>
 
+#### How do I know that the server is correctly configured to use RDS?
+
+RDS automatically checks kernel, limits and THP settings when instances are created, started or restarted. You can also use the `sudo rds -vv` command to check the settings.
+
+<a href="#"><img src="https://gh.kaos.st/separator.svg"/></a>
+
 #### RDS is asking me about replication, what is that?
 
 RDS supports replication. By default, RDS clusters have 1 master and 1 minion (there can be as many minions as you like). The utility asks you about type of instance to put on the minion.
@@ -75,6 +81,8 @@ The `list` command supports the ability to filter output. Here are some examples
 
 Further examples and a list of all available filters can be viewed by running the command `sudo rds help list`.
 
+<a href="#"><img src="https://gh.kaos.st/separator.svg"/></a>
+
 #### User `bob` has dozens of instances, how do I transfer them to user `john`?
 
 Firstly, you need a superuser password. Next, you can combine two features - the `batch-edit` command and the raw output of the `list` command.
@@ -83,3 +91,61 @@ Firstly, you need a superuser password. Next, you can combine two features - the
 sudo rds batch-edit $(sudo rds list bob)
 ```
 In this example, the `list` command returns the IDs of bob's instances to the `batch-edit` input. Using `batch-edit` you can change owner to `john`.
+
+<a href="#"><img src="https://gh.kaos.st/separator.svg"/></a>
+
+#### We need to make unique settings for one or more instances, how do we do that?
+
+RDS generates an instance configuration file from a template for a particular Redis version, located in the `templates` directory inside the main RDS directory (`/opt/rds` by default).
+
+To generate unique settings, the instances to which we want to apply the settings must be tagged with unique tags (_you can find more information about tags using the_ `sudo rds help tags-add` _command_). Then we make some changes to the configuration template. You can read more about the template language [here](https://kaos.sh/rds/w/Configuration-file-templating).
+
+```
+{{if .HasTag "limited"}}
+maxmemory 5gb
+{{end}}
+```
+
+As a result, if an instance has the tag `limited`, the configuration file will be created with this condition. We can also, for example, set a limit of 10 gigabytes for instances without the tag:
+
+```
+{{if .HasTag "limited"}}
+maxmemory 5gb
+{{else}}
+maxmemory 10gb
+{{end}}
+```
+
+The important thing is not to forget to regenerate the configuration files of the instances that need these changes.
+
+<a href="#"><img src="https://gh.kaos.st/separator.svg"/></a>
+
+#### There are some important actions that need to be performed on the server or RDS, is there any way to restrict user actions at this point?
+
+With the superuser password, you can enable or disable maintenance mode with the `sudo rds maintenance` command. To enable maintenance mode run the next command:
+
+```
+sudo rds maintenance enable
+```
+
+After that, all RDS commands require the superuser password.
+
+To enable maintenance mode run the next command:
+
+```
+sudo rds maintenance disable
+```
+<a href="#"><img src="https://gh.kaos.st/separator.svg"/></a>
+
+#### I need to perform a lot of monotonous actions with a lot of instances, is there any way to automate this?
+
+Yep. You can use bash and RDS I/O capabilities to do this. As a simple example, we have 20 instances tagged `testing`. We want to regenerate configuration files for them and reload new configurations. This task could be solved with the following script:
+
+```bash
+for id in $(sudo rds list testing) ; do
+  cat ~/rds-su-password | sudo rds regen "$id" || exit 1
+  cat ~/rds-su-password | sudo rds reload "$id" || exit 1
+done
+```
+
+In our loop, we use output from our `list` command, but instead of showing a table with instances information, when we run it as part of a script (_or pipe it with_ `|`), it just returns a list of instance IDs that we can use. Next, we run the `regen` and `reload` commands on instance with given ID; both commands require a password, so we save the password to a file and pass it as input via `stdin` to our command; at the same time, we added a condition at the end of each command call that if execution of any of the commands fails with an error code (_the exit code is not_ `0`), we abort the script.
