@@ -20,7 +20,7 @@ RDS automatically checks kernel, limits and THP settings when instances are crea
 
 #### RDS is asking me about replication, what is that?
 
-RDS supports replication. By default, RDS clusters have 1 master and 1 minion (there can be as many minions as you like). The utility asks you about type of instance to put on the minion.
+RDS supports replication. By default, RDS clusters have 1 master and 1 minion (_there can be as many minions as you like_). The utility asks you about type of instance to put on the minion.
 
 - **S** (_standby_) - an instance with the same settings as the master instance, but it doesn't synchronise with the master instance;
 - **R** (_replica_) - a full replica of the instance on the master node, with data synchronised with the master instance.
