@@ -143,8 +143,8 @@ Yep. You can use bash and RDS I/O capabilities to do this. As a simple example, 
 
 ```bash
 for id in $(sudo rds list testing) ; do
-  cat ~/rds-su-password | sudo rds regen "$id" || exit 1
-  cat ~/rds-su-password | sudo rds reload "$id" || exit 1
+  sudo rds regen "$id" < ~/rds-su-password || exit 1
+  sudo rds reload "$id" < ~/rds-su-password || exit 1
 done
 ```
 
