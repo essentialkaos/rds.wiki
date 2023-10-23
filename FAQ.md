@@ -43,6 +43,16 @@ For most commands, authorization is done by username and ownership of the instan
 
 <a href="#"><img src="https://gh.kaos.st/separator.svg"/></a>
 
+#### I tried to run a command (like `FLUSHALL`, `CONFIG`, `SAVE`…), but `redis-cli` says I don't have permission to do it. How can I run this command?
+
+By default, RDS creates instances without permissions for [`@admin` and `@dangerous`](https://redis.io/docs/management/security/acl/#command-categories) commands. To run forbidden commands, use the `rds cli` command with the `--private`/`-p` option:
+
+```bash
+sudo rds cli -p 42:3 FLUSHDB ASYNC
+```
+
+<a href="#"><img src="https://gh.kaos.st/separator.svg"/></a>
+
 #### I lost my instance password, what should I do?
 
 If you have a superuser password (_generated during configuration_), use it with the command `sudo rds edit <id>`. If you don't have this password, ask your DevOps engineer or system administrator (_or the person who installed and configured RDS_) to change your password (_you can use this new password to change it to your own_).
