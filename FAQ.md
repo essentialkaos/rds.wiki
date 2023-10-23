@@ -159,3 +159,26 @@ done
 ```
 
 In our loop, we use output from our `list` command, but instead of showing a table with instances information, when we run it as part of a script (_or pipe it with_ `|`), it just returns a list of instance IDs that we can use. Next, we run the `regen` and `reload` commands on instance with given ID; both commands require a password, so we save the password to a file and pass it as input via `stdin` to our command; at the same time, we added a condition at the end of each command call that if execution of any of the commands fails with an error code (_the exit code is not_ `0`), we abort the script.
+
+<a href="#"><img src="https://gh.kaos.st/separator.svg"/></a>
+
+#### I know _all_ about RDS, how can I disable ProTips?
+
+There are two ways to turn off ProTips in RDS. DevOps/System Administrators can completely disable ProTips in the RDS configuration file (`/etc/rds.knf`):
+
+```bash
+  # Disable ProTips
+  disable-tips: true
+```
+
+Users can disable ProTips by setting `PROTIP` environment variable to `0`:
+
+```bash
+export PROTIP=0
+
+# Disable for bash
+echo 'export PROTIP=0' >> ~/.bashrc
+
+# Disable for zsh
+echo 'export PROTIP=0' >> ~/.zshrc
+```
