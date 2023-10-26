@@ -170,15 +170,3 @@ There are two ways to turn off ProTips in RDS. DevOps/System Administrators can 
   # Disable ProTips
   disable-tips: true
 ```
-
-Users can disable ProTips by setting `PROTIP` environment variable to `0`:
-
-```bash
-export PROTIP=0
-
-# Disable for bash
-echo 'export PROTIP=0' >> ~/.bashrc
-
-# Disable for zsh
-echo 'export PROTIP=0' >> ~/.zshrc
-```
