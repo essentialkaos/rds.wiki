@@ -170,3 +170,29 @@ There are two ways to turn off ProTips in RDS. DevOps/System Administrators can 
   # Disable ProTips
   disable-tips: true
 ```
+
+Users can turn off ProTips using a preferences file. Firstly create preferences file:
+
+```bash
+mkdir $HOME/.config/rds
+touch $HOME/.config/rds/preferences.knf
+chmod 640 $HOME/.config/rds/preferences.knf
+```
+Next, add content to this file using your preferred text editor (`nano`, `vim`, `pico`…):
+
+```
+# User preferencies for RDS
+
+[cli]
+
+  # Disable ProTips
+  disable-tips: false
+
+  # Use powerline-specific symbols
+  enable-powerline: false
+
+  # Simplify user interface by default
+  simple-ui: false
+```
+
+You can use this file to disable tips, enable Powerline support, or enable simple UI by default. Changing `disable-tips` to `true` will disable ProTips for the current user.
