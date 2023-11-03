@@ -1,8 +1,5 @@
-## System tuning guide
-
 **_▲ All commands must be executed with superuser (root) privileges._**
 
-<a href="#"><img src="https://gh.kaos.st/separator.svg"/></a>
 ### 1. Tuning the kernel memory
 Under high performance conditions, we noticed the occasional blip in performance 
 due to memory allocation. It turns out this was a known issue with transparent hugepages.
@@ -81,6 +78,18 @@ redis		 hard	 nofile		 10240
 These limits will be applied automatically, so there are no additional actions
 to do.
 
-<a href="#"><img src="https://gh.kaos.st/separator.svg"/></a>
+### 4. Add `sudoers` configuration
 
+RDS requires `sudo` privileges for all commands, so you will need to configure [`sudoers`](https://linux.die.net/man/5/sudoers) for it users.
+
+Create file `/etc/sudoers.d/rds` and add these lines to it:
+
+```bash
+Cmnd_Alias RDS = /usr/bin/rds
+
+# Allow group "rds" to run RDS without password
+%rds  ALL=(ALL:ALL) NOPASSWD: RDS
+```
+
+<a href="#"><img src="https://gh.kaos.st/separator.svg"/></a>
 _More info about system configuration can be found at http://redis.io/topics/admin._
