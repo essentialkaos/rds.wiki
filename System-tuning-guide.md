@@ -91,5 +91,7 @@ Cmnd_Alias RDS = /usr/bin/rds
 %rds  ALL=(ALL:ALL) NOPASSWD: RDS
 ```
 
+Or you can add this lines, directly into `/etc/sudoers` file.
+
 <a href="#"><img src="https://gh.kaos.st/separator.svg"/></a>
 _More info about system configuration can be found at http://redis.io/topics/admin._
