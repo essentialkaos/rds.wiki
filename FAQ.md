@@ -193,6 +193,9 @@ Next, add content to this file using your preferred text editor (`nano`, `vim`, 
 
   # Simplify user interface by default
   simple-ui: false
+
+  # Enable pager for long output
+  auto-paging: false
 ```
 
 You can use this file to disable tips, enable Powerline support, or enable simple UI by default. Changing `disable-tips` to `true` will disable ProTips for the current user.
