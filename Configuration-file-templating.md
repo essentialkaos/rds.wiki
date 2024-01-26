@@ -39,7 +39,8 @@
 ### Examples
 
 User custom save preferences for instances with tag `test`: 
-```tmpl
+
+```
 {{if .IsSaveDisabled}}
 save ""
 {{else}}
@@ -52,7 +53,8 @@ save 900 1 300 10 60 10000
 ```
 
 Disable saves on master node if standby failover mode is used:
-```tmpl
+
+```
 {{if or .IsSaveDisabled}}
 save ""
 {{else}}
@@ -62,7 +64,20 @@ save ""
 save 900 1 300 10 60 10000
 {{end}}
 {{end}}
+```
 
+Allow to use `KEYS` command on instances with tag `allow-keys`:
+
+```
+{{if .IsSecure}}
+user default on ~* &* +@all -@admin -@dangerous +INFO +CLIENT #{{.ServicePasswordHash}}
+{{else}}
+{{if .HasTag "allow-keys"}}
+user default on nopass ~* &* +@all -@admin -@dangerous +INFO +CLIENT +KEYS
+{{else}}
+user default on nopass ~* &* +@all -@admin -@dangerous +INFO +CLIENT
+{{end}}
+{{end}}
 ```
 
 More info about templating syntax can be found [here](https://pkg.go.dev/text/template#section-documentation).
