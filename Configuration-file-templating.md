@@ -25,8 +25,8 @@
 * `{{.RDS.IsMaster}}` **ʙᴏᴏʟ** — RDS node master flag
 * `{{.RDS.IsMinion}}` **ʙᴏᴏʟ** — RDS  node minion flag
 * `{{.RDS.IsSentinel}}` **ʙᴏᴏʟ** — RDS node sentinel flag
-* `{{.RDS.IsFailoverStandby}}` **ʙᴏᴏʟ** — RDS failover method 'standby' flag
-* `{{.RDS.IsFailoverSentinel}}` **ʙᴏᴏʟ** — RDS failover method 'sentinel' flag
+* `{{.RDS.IsFailoverStandby}}` **ʙᴏᴏʟ** — RDS failover method `standby` flag
+* `{{.RDS.IsFailoverSentinel}}` **ʙᴏᴏʟ** — RDS failover method `sentinel` flag
 
 ### Functions
 
@@ -80,4 +80,4 @@ user default on nopass ~* &* +@all -@admin -@dangerous +INFO +CLIENT
 {{end}}
 ```
 
-More info about templating syntax can be found [here](https://pkg.go.dev/text/template#section-documentation).
+_More info about templating syntax can be found [here](https://pkg.go.dev/text/template#section-documentation)._
