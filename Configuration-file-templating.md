@@ -38,6 +38,7 @@
 
 ### Examples
 
+User custom save preferences for instances with tag `test`: 
 ```tmpl
 {{if .IsSaveDisabled}}
 save ""
@@ -48,6 +49,20 @@ save 3600 1
 save 900 1 300 10 60 10000
 {{end}}
 {{end}}
+```
+
+Disable saves on master node if standby failover mode is used:
+```tmpl
+{{if or .IsSaveDisabled}}
+save ""
+{{else}}
+{{if and .RDS.IsFailoverStandby .RDS.IsMaster}}
+save ""
+{{else}}
+save 900 1 300 10 60 10000
+{{end}}
+{{end}}
+
 ```
 
 More info about templating syntax can be found [here](https://pkg.go.dev/text/template#section-documentation).
