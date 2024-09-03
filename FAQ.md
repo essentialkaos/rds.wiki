@@ -61,7 +61,7 @@ If you have a superuser password (_generated during configuration_), use it with
 
 #### We have lost the superuser password, how can we regain access?
 
-Superuser authentication information is stored in the `su.dat' file in the RDS installation directory. Remove this file with `sudo rm` and run `sudo rds go` to generate a new superuser password.
+Superuser authentication information is stored in the `su.dat` file in the RDS installation directory. Remove this file with `sudo rm` and run `sudo rds go` to generate a new superuser password.
 
 <a href="#"><img src="https://gh.kaos.st/separator.svg"/></a>
 
