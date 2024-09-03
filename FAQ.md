@@ -53,9 +53,15 @@ sudo rds cli -p 42:3 FLUSHDB ASYNC
 
 <a href="#"><img src="https://gh.kaos.st/separator.svg"/></a>
 
-#### I lost my instance password, what should I do?
+#### I've lost my instance password, what should I do?
 
 If you have a superuser password (_generated during configuration_), use it with the command `sudo rds edit <id>`. If you don't have this password, ask your DevOps engineer or system administrator (_or the person who installed and configured RDS_) to change your password (_you can use this new password to change it to your own_).
+
+<a href="#"><img src="https://gh.kaos.st/separator.svg"/></a>
+
+#### We have lost the superuser password, how can we regain access?
+
+Superuser authentication information is stored in the `su.dat' file in the RDS installation directory. Remove this file with `sudo rm` and run `sudo rds go` to generate a new superuser password.
 
 <a href="#"><img src="https://gh.kaos.st/separator.svg"/></a>
 
